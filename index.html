@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ההדרכה המהירה לפריצת דרך | זיכוך העצמי - איתי גרוסמן</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --dark: #0f172a;
+      --blue: #1e3a8a;
+      --blue-soft: rgba(239, 246, 255, 0.9);
+      --gold: #eab308;
+      --gold-soft: rgba(254, 252, 232, 0.92);
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.08) 0%, rgba(30, 58, 138, 0.07) 40%, rgba(234, 179, 8, 0.14) 100%),
+        url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 0.9rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .cta-btn {
+      background: var(--gold);
+      color: var(--dark);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .cta-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .container {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 20px 48px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .player-card, .sidebar {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .player-card { overflow: hidden; }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: var(--dark);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .lesson-body { padding: 24px; }
+
+    .lesson-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .lesson-title {
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .lesson-summary {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .core-message {
+      background: var(--gold-soft);
+      border-right: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .core-message h3 {
+      font-size: 0.95rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .core-message p {
+      font-size: 0.95rem;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .notes-area textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      background: var(--surface-solid);
+      color: var(--text);
+    }
+
+    .notes-area textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .notes-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .complete-btn {
+      background: var(--surface-solid);
+      color: var(--dark);
+      border: 1px solid var(--dark);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .complete-btn.done {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+
+    .sidebar { padding: 18px; }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-item {
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .lesson-item:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .lesson-item.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    .lesson-item .num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue);
+      display: block;
+    }
+
+    .lesson-item.active .num { color: var(--gold); }
+
+    .lesson-item .title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .lesson-item .dur {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .lesson-item.active .dur { color: #cbd5e1; }
+
+    .bottom-cta {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .bottom-cta .cta-btn {
+      display: block;
+      width: 100%;
+    }
+
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand" id="brandName"></div>
+        <h1 id="mainTitle"></h1>
+        <p id="subTitle"></p>
+      </div>
+      <a class="cta-btn" id="headerCta" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="player-card">
+      <div class="video-wrap">
+        <iframe id="videoFrame" src="" title="נגן ההדרכה" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      </div>
+      <div class="lesson-body">
+        <div class="lesson-meta">
+          <span id="lessonStep"></span>
+          <span id="lessonDuration"></span>
+        </div>
+        <h2 class="lesson-title" id="lessonTitle"></h2>
+        <p class="lesson-summary" id="lessonSummary"></p>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="message">מסר עיקרי</button>
+          <button class="tab-btn" data-tab="notes">התובנות שלי</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-message">
+          <div class="core-message">
+            <h3>מסר עיקרי</h3>
+            <p id="lessonCoreMessage"></p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-notes">
+          <div class="notes-area">
+            <textarea id="lessonNotes" placeholder="כתוב כאן את התובנות, המחשבות או המשימות שלך מהשיעור..."></textarea>
+            <div class="notes-status" id="notesStatus">התובנות נשמרות אוטומטית בדפדפן שלך.</div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="nav-btn" id="prevBtn">→ השיעור הקודם</button>
+          <button class="complete-btn" id="completeBtn">סמן שיעור כהושלם</button>
+          <button class="nav-btn" id="nextBtn">השיעור הבא ←</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="progress-head">
+        <span>התקדמות בהדרכה</span>
+        <span id="progressText">0 / 5 הושלמו</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="lesson-list" id="lessonList"></div>
+      <div class="bottom-cta">
+        <a class="cta-btn" id="sidebarCta" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const CONFIG = {
+      brandName: "זיכוך העצמי - איתי גרוסמן",
+      mainTitle: "ההדרכה המהירה לפריצת דרך",
+      subTitle: "מיני-קורס מעשי למימוש פוטנציאל, התפתחות והגשמה עצמית",
+      whatsappOrBookingUrl: "https://wa.me/972547307484?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%A2%D7%9C%20%D7%94%D7%A8%D7%A6%D7%95%D7%9F%20%D7%A9%D7%9C%D7%99",
+      ctaText: "בא לי לייצר שינוי"
+    };
+
+    const LESSONS = [
+      {
+        title: "אמונות מגבילות",
+        duration: "3:10",
+        summary: "הסבר קצר על הכח של האמונה שלנו ועל האמונות החבויות שלנו",
+        coreMessage: "אמונה היא הכח על שלנו.\nהיא מה שמשפיע על הצורה שבה אנחנו נחווה את המציאות, היא מה שמשפיע על איך שנתייחס נפעל ונגיב למה שקורה במציאות שלנו והיא מה שישפיע על התחושות והרגשות שלנו.\nואצל כולנו, יכול להיות שבאופן לא מודע הכח הזה לא פועל לטובתנו, וזה האחריות שלנו לעבוד על זה.",
+        youtubeId: "tX6vM3Oixak"
+      },
+      {
+        title: "הגרסה האידאלית שלי על פי עצמי",
+        duration: "4:02",
+        summary: "תחילת תרגול, מפגש עם ההתממשות של החלומות שלנו",
+        coreMessage: "דבר ראשון, בשביל להפיק ממשהו את המיטב צריך להאמין בו ולהשקיע בו.\nבשביל להצליח להגשים חלום קודם צריכים להיות מסוגלים לחלום אותו.\nכשאנחנו פוגשים ייצוג \"דמיוני\" של דמות אידאלית זאת דרך מעולה לגלות מידע על עצמנו דרך תת המודע שלנו ולהוציא כיוון, בהירות והשראה.\nהגרסה האידאלית של עצמנו על פי עצמנו היא המורה הכי טוב שנפגוש.",
+        youtubeId: "NZKNCiPfx4k"
+      },
+      {
+        title: "להיות האני האידיאלי",
+        duration: "3:32",
+        summary: "המעבר ממפגש עם החלום כמשהו רחוק לתחילת הבנה מה מייצר את המרחק",
+        coreMessage: "יש הבדל גדול בין לראות משהו מהצד לבין להיות הדבר הזה.\nלהיות משהו בגוף ראשון בזמן הווה מתחיל להפגיש את התודעה שלנו ואת מערכת העצבים שלנו עם הדבר כמציאות אמיתית ואלו שתי המערכות שהכי חשוב לנו לעבוד עליהם בשביל יצירת שינוי אמיתי שמחזיק.\nכשאנחנו פגושים את החוויה מגוף ראשון אנחנו יכולים להתחיל להתרגל לזה שהיא יכולה להיות המציאות שלנו ומקבלים גישה להבנה מה האתגרים שלנו מולה.\nכשאנחנו יודעים מול מה אנחנו באמת מתמודדים אנחנו יכולים להתמודד יותר טוב.",
+        youtubeId: "79sjTf3lzak"
+      },
+      {
+        title: "חינוך עצמי",
+        duration: "1:29",
+        summary: "ללמד את עצמנו מציאות חדשה בהתאם למה שאנחנו באמת מאמינים בו",
+        coreMessage: "כשאמונה שלילית אוחזת בנו דבר ראשון צריך בצעדים קטנים להתחיל להשתחרר מהאחיזה שלה.\nכשאנחנו כותבים, מוציאים את זה מעצמנו ומכירים בזה, רמת המודעות שלנו אליה עולה.\nכשרמת המודעות שלנו עולה אנחנו מקבלים את היכולת להגיב.\nכשאנחנו מתחילים להטיל ספק באמונה היא מתחילה לאבד מהכח שלה.\nוכשהיא מתחילה לאבד מהכח שלה ואנחנו נעזרים במצב תודעתי יותר גבוה בשביל ללמד את עצמנו משהו חדש אנחנו מקבלים הזדמנות לייצר השקפה חדשה שתישאר איתנו ברמה עמוקה יותר.",
+        youtubeId: "pwkrI4EvL4c"
+      },
+      {
+        title: "הורדה לקרקע",
+        duration: "4:49",
+        summary: "אין מנוס מלעשות פעולות פרקטיות בשביל להטמיע, הדרכה למה כדאי לעשות בשביל להטמיע שינוי",
+        coreMessage: "הרבה מהדפוסי התנהגות הלא בריאים שלנו קורים בעקבות מערכת העצבים.\nבשביל לחנך את מערכת העצבים למציאות חדשה נדרש חיכוך אמיתי עם החיים האמיתיים שמנכיח מציאות חדשה ושילוב של ההשקפה החדשה שאנחנו מאמצים עם פעולות חדשות שלא היינו עושים לפני.\nאם נתמיד ונעשה את ההדרכה הזו באופן עקבי החיים שלנו ישתנו מקצה לקצה.",
+        youtubeId: "NX2mOsXLAgY"
+      }
+    ];
+
+    document.getElementById("brandName").textContent = CONFIG.brandName;
+    document.getElementById("mainTitle").textContent = CONFIG.mainTitle;
+    document.getElementById("subTitle").textContent = CONFIG.subTitle;
+
+    const headerCta = document.getElementById("headerCta");
+    const sidebarCta = document.getElementById("sidebarCta");
+    headerCta.href = CONFIG.whatsappOrBookingUrl;
+    headerCta.textContent = CONFIG.ctaText;
+    sidebarCta.href = CONFIG.whatsappOrBookingUrl;
+    sidebarCta.textContent = CONFIG.ctaText;
+
+    let currentIndex = 0;
+    const completed = JSON.parse(localStorage.getItem("completedLessons") || "[]");
+    const notes = JSON.parse(localStorage.getItem("lessonNotes") || "{}");
+
+    function updateProgress() {
+      const doneCount = completed.length;
+      const pct = (doneCount / LESSONS.length) * 100;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `${doneCount} / ${LESSONS.length} הושלמו`;
+
+      document.querySelectorAll(".lesson-item").forEach((el, i) => {
+        const numEl = el.querySelector(".num");
+        const isDone = completed.includes(i);
+        numEl.textContent = isDone ? `✓ שיעור ${i + 1}` : `שיעור ${i + 1}`;
+      });
+    }
+
+    function renderLesson(index) {
+      currentIndex = index;
+      const lesson = LESSONS[index];
+
+      document.getElementById("videoFrame").src = `https://www.youtube.com/embed/${lesson.youtubeId}?rel=0`;
+      document.getElementById("lessonStep").textContent = `שיעור ${index + 1} מתוך ${LESSONS.length}`;
+      document.getElementById("lessonDuration").textContent = lesson.duration;
+      document.getElementById("lessonTitle").textContent = lesson.title;
+      document.getElementById("lessonSummary").textContent = lesson.summary;
+      document.getElementById("lessonCoreMessage").textContent = lesson.coreMessage;
+      document.getElementById("lessonNotes").value = notes[index] || "";
+
+      const isDone = completed.includes(index);
+      const completeBtn = document.getElementById("completeBtn");
+      completeBtn.classList.toggle("done", isDone);
+      completeBtn.textContent = isDone ? "✓ הושלם" : "סמן שיעור כהושלם";
+
+      document.getElementById("prevBtn").disabled = index === 0;
+      document.getElementById("nextBtn").disabled = index === LESSONS.length - 1;
+
+      document.querySelectorAll(".lesson-item").forEach((el, i) => {
+        el.classList.toggle("active", i === index);
+      });
+
+      updateProgress();
+    }
+
+    const listEl = document.getElementById("lessonList");
+    LESSONS.forEach((lesson, i) => {
+      const btn = document.createElement("button");
+      btn.className = "lesson-item";
+      btn.innerHTML = `
+        <div>
+          <span class="num">שיעור ${i + 1}</span>
+          <span class="title">${lesson.title}</span>
+        </div>
+        <span class="dur">${lesson.duration}</span>
+      `;
+      btn.addEventListener("click", () => renderLesson(i));
+      listEl.appendChild(btn);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
+      });
+    });
+
+    document.getElementById("lessonNotes").addEventListener("input", (e) => {
+      notes[currentIndex] = e.target.value;
+      localStorage.setItem("lessonNotes", JSON.stringify(notes));
+      document.getElementById("notesStatus").textContent = "נשמר.";
+    });
+
+    document.getElementById("completeBtn").addEventListener("click", () => {
+      const idx = completed.indexOf(currentIndex);
+      if (idx === -1) {
+        completed.push(currentIndex);
+      } else {
+        completed.splice(idx, 1);
+      }
+      localStorage.setItem("completedLessons", JSON.stringify(completed));
+      renderLesson(currentIndex);
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentIndex > 0) renderLesson(currentIndex - 1);
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentIndex < LESSONS.length - 1) renderLesson(currentIndex + 1);
+    });
+
+    renderLesson(0);
+  </script>
+</body>
+</html>
